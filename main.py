@@ -4,7 +4,9 @@ from typing import Optional
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
+from pathlib import Path
 import httpx
 
 load_dotenv()
@@ -20,6 +22,16 @@ app.add_middleware(
 )
 
 VAPI_API_KEY = os.getenv("VAPI_API_KEY")
+
+BASE_DIR = Path(__file__).resolve().parent
+
+
+@app.get("/", response_class=HTMLResponse)
+async def serve_index():
+    index_path = BASE_DIR / "index.html"
+    if not index_path.exists():
+        raise HTTPException(status_code=404, detail="index.html not found")
+    return HTMLResponse(index_path.read_text(encoding="utf-8"))
 
 
 class CallRequest(BaseModel):
