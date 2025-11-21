@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vapi Talking AI</title>
+  </head>
+  <body>
+    <h1>Vapi Talking AI</h1>
+    <p>Click the widget to start talking with your AI assistant.</p>
+
+    <script src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js" async type="text/javascript"></script>
+
+    <vapi-widget
+      public-key="cb8fa727-65a6-4ca4-a804-57b9263aba3a"
+      mode="voice"
+      theme="light"
+    ></vapi-widget>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var widget = document.querySelector("vapi-widget");
+        if (!widget) return;
+
+        fetch("http://localhost:8001/vapi/assistant-config")
+          .then(function (response) {
+            return response.json();
+          })
+          .then(function (config) {
+            widget.setAttribute("assistant", JSON.stringify(config));
+          })
+          .catch(function (error) {
+            console.error("Error loading assistant config:", error);
+          });
+      });
+    </script>
+  </body>
+</html>
