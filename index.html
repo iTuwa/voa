@@ -21,7 +21,7 @@
         var widget = document.querySelector("vapi-widget");
         if (!widget) return;
 
-        fetch("http://localhost:8001/vapi/assistant-config")
+        fetch("/vapi/assistant-config")
           .then(function (response) {
             return response.json();
           })
